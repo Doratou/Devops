@@ -179,4 +179,4 @@ jobs:
           ct install --config .github/ct.yaml --charts helm/app \
             --namespace chart-testing \
             --helm-extra-args "--timeout 10m" \
-            --helm-extra-set-args "--set=sealedSecrets.database.enabled=false --set=sealedSecrets.backend.enabled=false --set=backend.config.HTTP_PROXY= --set=backend.config.HTTPS_PROXY="
+            --helm-extra-set-args "--set=sealedSecrets.database.enabled=false --set=sealedSecrets.backend.enabled=false --set=backend.config.HTTP_PROXY= --set=backend.config.HTTPS_PROXY= --set=backend.service.type=ClusterIP --set=docs.service.type=ClusterIP --set=dbUi.service.type=ClusterIP"
