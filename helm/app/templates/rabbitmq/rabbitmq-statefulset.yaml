@@ -19,6 +19,8 @@ spec:
       app.kubernetes.io/component: rabbitmq
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/rabbitmq/rabbitmq-configmap.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Chart.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
@@ -67,11 +69,19 @@ spec:
             failureThreshold: 5
           resources:
             {{- toYaml .Values.rabbitmq.resources | nindent 12 }}
-          {{- if .Values.rabbitmq.persistence.enabled }}
           volumeMounts:
+            {{- if .Values.rabbitmq.persistence.enabled }}
             - name: data
               mountPath: /var/lib/rabbitmq
-          {{- end }}
+            {{- end }}
+            - name: rabbitmq-config
+              mountPath: /etc/rabbitmq/conf.d/20-limits.conf
+              subPath: 20-limits.conf
+              readOnly: true
+      volumes:
+        - name: rabbitmq-config
+          configMap:
+            name: {{ .Release.Name }}-rabbitmq-config
   {{- if .Values.rabbitmq.persistence.enabled }}
   volumeClaimTemplates:
     - metadata:
