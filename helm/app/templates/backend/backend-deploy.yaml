@@ -5,6 +5,7 @@ metadata:
   name: {{ .Release.Name }}-backend
   annotations:
     argocd.argoproj.io/sync-wave: "2"
+    secret.reloader.stakater.com/reload: "{{ .Values.backend.existingSecret }},{{ .Values.backend.databaseCredentials.existingSecret }}"
   labels:
     app.kubernetes.io/name: {{ .Release.Name }}-backend
     app.kubernetes.io/instance: {{ .Release.Name }}
@@ -15,18 +16,33 @@ spec:
       app.kubernetes.io/name: {{ .Release.Name }}-backend
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/backend/backend-cm.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: {{ .Release.Name }}-backend
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
+      terminationGracePeriodSeconds: {{ .Values.backend.terminationGracePeriodSeconds | default 30 }}
+      {{- with .Values.backend.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: backend
           image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
           imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          {{- with .Values.backend.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.backend.service.port }}
               protocol: TCP
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep {{ .Values.backend.preStopSleepSeconds | default 5 }}"]
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-backend-config
@@ -52,6 +68,11 @@ spec:
                   name: {{ .Values.backend.databaseCredentials.existingSecret | quote }}
                   key: {{ .Values.backend.databaseCredentials.rabbitmqPasswordKey | quote }}
             {{- end }}
+          volumeMounts:
+            - name: logs
+              mountPath: /app/logs
+            - name: tmp
+              mountPath: /tmp
           readinessProbe:
             httpGet:
               path: /health
@@ -70,4 +91,9 @@ spec:
             failureThreshold: 3
           resources:
             {{- toYaml .Values.backend.resources | nindent 12 }}
+      volumes:
+        - name: logs
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
 {{- end }}
