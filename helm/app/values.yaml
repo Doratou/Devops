@@ -303,7 +303,7 @@ dbUi:
     tag: "6.3.1"
     pullPolicy: IfNotPresent
   service:
-    type: ClusterIP
+    type: LoadBalancer
     port: 4000
   resources:
     requests:
