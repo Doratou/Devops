@@ -93,7 +93,9 @@ spec:
             {{- toYaml .Values.backend.resources | nindent 12 }}
       volumes:
         - name: logs
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 300Mi
         - name: tmp
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 128Mi
 {{- end }}

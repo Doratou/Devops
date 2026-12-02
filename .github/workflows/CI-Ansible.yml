@@ -14,10 +14,10 @@ on:
       - feat/ansible
       - feat/app-chart
       - feat/ci
-    paths:
-      - 'ansible/**'
-      - 'gitops/**'
-      - '.github/workflows/CI-Ansible.yml'
+    # paths:
+    #   - 'ansible/**'
+    #   - 'gitops/**'
+    #   - '.github/workflows/CI-Ansible.yml'
 
 jobs:
   lint:

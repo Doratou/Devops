@@ -12,9 +12,9 @@ on:
       - main
       - feat/app-chart
       - feat/ci
-    paths:
-      - "helm/**"
-      - ".github/workflows/CI-Chart.yml"
+    # paths:
+    #   - "helm/**"
+    #   - ".github/workflows/CI-Chart.yml"
 
 env:
   GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
