@@ -1,9 +1,8 @@
 [extend]
 useDefault = true
 
-[[allowlists]]
+[allowlist]
 description = "Ignore encrypted values in Kubernetes SealedSecrets"
-condition = "OR"
 paths = [
     '''helm/app/sealed-secrets/.*\.ya?ml$''',
 ]
