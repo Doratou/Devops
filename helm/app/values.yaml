@@ -157,6 +157,12 @@ backend:
     WS_MAX_CONNS_PER_USER: "0"
     WS_SLOW_CONSUMER_POLICY: "disconnect"
     WS_PUBSUB_CHANNEL: "doratou:ws:events"
+
+    AI_PROVIDER: "tokenrouter"
+    AI_REQUEST_TIMEOUT: "4m"
+    TOKENROUTER_BASE_URL: "https://api.tokenrouter.com/v1"
+    TOKENROUTER_MODEL: "deepseek/deepseek-v4.1-flash-1017-free"
+
   resources:
     requests:
       cpu: 100m
