@@ -31,7 +31,7 @@ backend:
   replicaCount: 2
   image:
     repository: ghcr.io/doratou/backend
-    tag: ad013175f73fd02b7ba4a8b3cb0b521395752066
+    tag: 7bed5da18c12e71085e2be327007a6ecfe5a88cf
     pullPolicy: Always
   service:
     type: LoadBalancer
@@ -157,12 +157,10 @@ backend:
     WS_MAX_CONNS_PER_USER: "0"
     WS_SLOW_CONSUMER_POLICY: "disconnect"
     WS_PUBSUB_CHANNEL: "doratou:ws:events"
-
     AI_PROVIDER: "tokenrouter"
     AI_REQUEST_TIMEOUT: "4m"
     TOKENROUTER_BASE_URL: "https://api.tokenrouter.com/v1"
     TOKENROUTER_MODEL: "deepseek/deepseek-v4.1-flash-1017-free"
-
   resources:
     requests:
       cpu: 100m
@@ -176,7 +174,7 @@ migration:
   enabled: true
   image:
     repository: ghcr.io/doratou/migration
-    tag: ad013175f73fd02b7ba4a8b3cb0b521395752066
+    tag: 7bed5da18c12e71085e2be327007a6ecfe5a88cf
     pullPolicy: Always
   waitForPostgresqlImage: postgres:15-alpine
   backoffLimit: 3
@@ -186,7 +184,7 @@ docs:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/api-docs
-    tag: ad013175f73fd02b7ba4a8b3cb0b521395752066
+    tag: 7bed5da18c12e71085e2be327007a6ecfe5a88cf
     pullPolicy: Always
   service:
     type: LoadBalancer
