@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: ssh://git@ssh.github.com:443/Doratou/Devops.git
-    targetRevision: main
+    targetRevision: feat/cilium
     path: helm/app
     helm:
       releaseName: doratou
