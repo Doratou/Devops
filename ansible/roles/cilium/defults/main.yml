@@ -1,0 +1,8 @@
+---
+cilium_chart_version: "1.17.2"
+cilium_gateway_api_version: "v1.2.0"
+cilium_k8s_service_host: "{{ ansible_default_ipv4.address }}"
+cilium_k8s_service_port: 6443
+cilium_pod_cidr: "10.42.0.0/16"
+cilium_kubeconfig: /etc/rancher/k3s/k3s.yaml
+cilium_install_timeout: "{{ helm_bootstrap_install_timeout | default('5m') }}"
