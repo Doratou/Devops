@@ -8,7 +8,7 @@ metadata:
     app.kubernetes.io/instance: {{ .Release.Name }}
 spec:
   parentRefs:
-    - name: {{ .Release.Name }}-gateway
+    - name: {{ .Release.Name }}-db-ui-gateway
       sectionName: db-ui-http
   rules:
     - matches:
