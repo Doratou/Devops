@@ -2,7 +2,7 @@ web:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/frontend
-    tag: 1859c6b43acd04ff24bd9cab75e21f5aeab70e15
+    tag: 40317544f1086565e6dbdac31714a3a0b38f265b
     pullPolicy: Always
   podSecurityContext:
     runAsNonRoot: true
@@ -400,38 +400,38 @@ workers:
           cpu: 200m
           memory: 192Mi
           ephemeral-storage: 256Mi
-    # ws:
-    #   enabled: true
-    #   replicaCount: 1
-    #   repository: ghcr.io/doratou/worker-ws
-    #   service:
-    #     enabled: true
-    #     type: ClusterIP
-    #     port: 3000
-    #     targetPort: 3000
-    #   ingress:
-    #     enabled: false
-    #     path: /ws
-    #   probes:
-    #     enabled: false
-    #     path: /health
-    #     port: 3000
-    #   metrics:
-    #     enabled: false
-    #     path: /metrics
-    #     port: 3000
-    #     interval: 30s
-    #   extraEnv: []
-    #   # extraEnv:
-    #   #   - name: WS_PORT
-    #   #     value: "8081"
-    #   resources:
-    #     requests:
-    #       cpu: 50m
-    #       memory: 64Mi
-    #     limits:
-    #       cpu: 250m
-    #       memory: 256Mi
+          # ws:
+          #   enabled: true
+          #   replicaCount: 1
+          #   repository: ghcr.io/doratou/worker-ws
+          #   service:
+          #     enabled: true
+          #     type: ClusterIP
+          #     port: 3000
+          #     targetPort: 3000
+          #   ingress:
+          #     enabled: false
+          #     path: /ws
+          #   probes:
+          #     enabled: false
+          #     path: /health
+          #     port: 3000
+          #   metrics:
+          #     enabled: false
+          #     path: /metrics
+          #     port: 3000
+          #     interval: 30s
+          #   extraEnv: []
+          #   # extraEnv:
+          #   #   - name: WS_PORT
+          #   #     value: "8081"
+          #   resources:
+          #     requests:
+          #       cpu: 50m
+          #       memory: 64Mi
+          #     limits:
+          #       cpu: 250m
+          #       memory: 256Mi
 gateway:
   enabled: false
   className: cilium
