@@ -1,0 +1,42 @@
+{{- if .Values.gateway.enabled }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ .Release.Name }}-gateway
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}-gateway
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  gatewayClassName: {{ .Values.gateway.className | default "cilium" }}
+  listeners:
+    - name: web-http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+    {{- if .Values.backend.enabled }}
+    - name: backend-http
+      protocol: HTTP
+      port: {{ .Values.backend.service.port }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+    {{- end }}
+    {{- if .Values.docs.enabled }}
+    - name: docs-http
+      protocol: HTTP
+      port: {{ .Values.docs.service.port }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+    {{- end }}
+    {{- if and .Values.dbUi.enabled .Values.gateway.exposeDbUi }}
+    - name: db-ui-http
+      protocol: HTTP
+      port: {{ .Values.dbUi.service.port }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+    {{- end }}
+{{- end }}
