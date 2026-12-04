@@ -27,6 +27,11 @@
         - helm
         - helm_cli
 
+    - role: cilium
+      tags:
+        - cilium
+        - cni
+
     - role: headlamp
       tags:
         - headlamp
@@ -37,10 +42,11 @@
         - sealed_secret
         - secret
 
-    - role: ingress_nginx
-      tags:
-        - ingress
-        - ingress-nginx
+    # ingress role disabled due to using cilium gateway
+    # - role: ingress_nginx
+    #   tags:
+    #     - ingress
+    #     - ingress-nginx
 
     - role: helm_bootstrap
       tags:

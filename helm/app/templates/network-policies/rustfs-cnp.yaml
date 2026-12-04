@@ -1,0 +1,39 @@
+{{- if and .Values.networkPolicies.enabled .Values.rustfs.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-rustfs-l7-ingress
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app: {{ .Release.Name }}-rustfs
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: {{ .Values.rustfs.service.apiPort | quote }}
+              protocol: TCP
+          rules:
+            http:
+              - method: "GET"
+                path: "/{{ .Values.backend.config.RUSTFS_BUCKET_NAME }}/.*"
+              - method: "HEAD"
+                path: "/{{ .Values.backend.config.RUSTFS_BUCKET_NAME }}/.*"
+
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: {{ .Release.Name }}-backend
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        - matchLabels:
+            app.kubernetes.io/component: rustfs-bucket-policy
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+      toPorts:
+        - ports:
+            - port: {{ .Values.rustfs.service.apiPort | quote }}
+              protocol: TCP
+{{- end }}

@@ -1,0 +1,31 @@
+{{- if and .Values.networkPolicies.enabled .Values.postgresql.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-postgresql-ingress
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: postgresql
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: {{ .Release.Name }}-backend
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        - matchLabels:
+            batch.kubernetes.io/job-name: {{ .Release.Name }}-migration
+        - matchLabels:
+            app.kubernetes.io/name: {{ .Release.Name }}-migration
+        {{- if .Values.dbUi.enabled }}
+        - matchLabels:
+            app.kubernetes.io/name: {{ .Release.Name }}-db-ui
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- end }}
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+{{- end }}

@@ -34,7 +34,7 @@ backend:
     tag: 7bed5da18c12e71085e2be327007a6ecfe5a88cf
     pullPolicy: Always
   service:
-    type: LoadBalancer
+    type: ClusterIP
     port: 3000
   # Supply this Secret outside the chart; never put credentials in values files.
   existingSecret: doratou-secrets
@@ -121,8 +121,8 @@ backend:
     OAUTH_FRONTEND_DOMAIN: "dorato.fpna.ir"
     OAUTH_FRONTEND_PORT: "443"
     OAUTH_FRONTEND_ENDPOINT: "/auth/callback"
-    HTTP_PROXY: "http://10.42.0.1:1081" # NOSONAR: internal cluster-only Xray HTTP proxy
-    HTTPS_PROXY: "http://10.42.0.1:1081" # NOSONAR: internal cluster-only Xray HTTP proxy
+    HTTP_PROXY: "http://192.168.6.213:1081" # NOSONAR: internal cluster-only Xray HTTP proxy
+    HTTPS_PROXY: "http://192.168.6.213:1081" # NOSONAR: internal cluster-only Xray HTTP proxy
     NO_PROXY: "localhost,127.0.0.1,doratou-rustfs,doratou-rabbitmq,doratou-postgresql,doratou-redis,.svc,.cluster.local,10.42.0.0/16,10.43.0.0/16,192.168.6.0/24,api.avalai.ir,dorato.fpna.ir,api.tokenrouter.com"
     RMQ_HOST: ""
     RMQ_PORT: "5672"
@@ -187,7 +187,7 @@ docs:
     tag: 7bed5da18c12e71085e2be327007a6ecfe5a88cf
     pullPolicy: Always
   service:
-    type: LoadBalancer
+    type: ClusterIP
     port: 8080
   podSecurityContext:
     runAsNonRoot: true
@@ -222,6 +222,8 @@ postgresql:
       adminPasswordKey: postgres-password
       userPasswordKey: postgresql-password
   primary:
+    networkPolicy:
+      enabled: false
     persistence:
       enabled: true
       size: 5Gi
@@ -240,6 +242,8 @@ redis:
     repository: bitnami/redis
     tag: latest
   architecture: standalone
+  networkPolicy:
+    enabled: false
   auth:
     enabled: true
     existingSecret: app-db-credentials
@@ -301,7 +305,7 @@ dbUi:
     tag: "6.3.1"
     pullPolicy: IfNotPresent
   service:
-    type: LoadBalancer
+    type: ClusterIP
     port: 4000
   resources:
     requests:
@@ -428,3 +432,12 @@ workers:
     #     limits:
     #       cpu: 250m
     #       memory: 256Mi
+
+gateway:
+  enabled: false
+  className: cilium
+  exposeDbUi: true
+  backendRequestTimeout: "300s"
+
+networkPolicies:
+  enabled: false

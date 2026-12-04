@@ -87,8 +87,8 @@ jobs:
 
       - name: Validate Rendered Manifests
         run: |
-          helm template pulseops ./helm/app > /tmp/pulseops-rendered.yaml
-          kubeconform -summary -strict -ignore-missing-schemas -kubernetes-version 1.30.0 /tmp/pulseops-rendered.yaml
+          helm template doratou ./helm/app --set networkPolicies.enabled=true --set gateway.enabled=true > /tmp/doratou-rendered.yaml
+          kubeconform -summary -strict -ignore-missing-schemas -kubernetes-version 1.30.0 /tmp/doratou-rendered.yaml
 
   trivy-config:
     name: IaC Security Scan (Trivy)
@@ -179,4 +179,4 @@ jobs:
           ct install --config .github/ct.yaml --charts helm/app \
             --namespace chart-testing \
             --helm-extra-args "--timeout 10m" \
-            --helm-extra-set-args "--set=sealedSecrets.database.enabled=false --set=sealedSecrets.backend.enabled=false --set=backend.config.HTTP_PROXY= --set=backend.config.HTTPS_PROXY= --set=backend.service.type=ClusterIP --set=docs.service.type=ClusterIP --set=dbUi.service.type=ClusterIP"
+            --helm-extra-set-args "--set=sealedSecrets.database.enabled=false --set=sealedSecrets.backend.enabled=false --set=gateway.enabled=false --set=networkPolicies.enabled=false --set=backend.config.HTTP_PROXY= --set=backend.config.HTTPS_PROXY= --set=backend.service.type=ClusterIP --set=docs.service.type=ClusterIP --set=dbUi.service.type=ClusterIP"

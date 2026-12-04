@@ -1,0 +1,113 @@
+---
+- name: Build proxy environment for Cilium installation
+  ansible.builtin.set_fact:
+    cilium_proxy_env: >-
+      {{
+        {
+          'HTTP_PROXY': 'http://127.0.0.1:' ~ (xray_http_port | default(1081)),
+          'HTTPS_PROXY': 'http://127.0.0.1:' ~ (xray_http_port | default(1081)),
+          'http_proxy': 'http://127.0.0.1:' ~ (xray_http_port | default(1081)),
+          'https_proxy': 'http://127.0.0.1:' ~ (xray_http_port | default(1081)),
+          'NO_PROXY': '127.0.0.0/8,localhost,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.svc,.cluster.local',
+          'no_proxy': '127.0.0.0/8,localhost,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.svc,.cluster.local'
+        }
+        if (xray_local_config is defined and xray_local_config.stat.exists)
+        else {}
+      }}
+
+- name: Download Kubernetes Gateway API CRDs (required before Cilium)
+  ansible.builtin.get_url:
+    url: >-
+      https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ cilium_gateway_api_version }}/experimental-install.yaml
+    dest: /tmp/gateway-api-experimental.yaml
+    mode: "0600"
+  environment: "{{ cilium_proxy_env }}"
+
+- name: Apply Kubernetes Gateway API CRDs
+  ansible.builtin.command:
+    cmd: >-
+      kubectl --kubeconfig {{ cilium_kubeconfig }} apply --server-side
+      -f /tmp/gateway-api-experimental.yaml
+  register: cilium_gateway_api_crds
+  changed_when: >-
+    'created' in cilium_gateway_api_crds.stdout
+    or 'configured' in cilium_gateway_api_crds.stdout
+
+- name: Add Cilium Helm repository
+  kubernetes.core.helm_repository:
+    name: cilium
+    repo_url: https://helm.cilium.io/
+    state: present
+  environment: "{{ cilium_proxy_env }}"
+
+- name: Install Cilium CNI with eBPF kube-proxy replacement, Hubble, and Gateway API
+  kubernetes.core.helm:
+    name: cilium
+    chart_ref: cilium/cilium
+    chart_version: "{{ cilium_chart_version }}"
+    release_namespace: kube-system
+    state: present
+    wait: true
+    timeout: "{{ cilium_install_timeout }}"
+    kubeconfig: "{{ cilium_kubeconfig }}"
+    values:
+      rollOutCiliumPods: true
+      encryption:
+        enabled: true
+        type: wireguard
+        nodeEncryption: true
+
+      k8sServiceHost: "{{ cilium_k8s_service_host }}"
+      k8sServicePort: "{{ cilium_k8s_service_port }}"
+      kubeProxyReplacement: true
+      ipam:
+        operator:
+          clusterPoolIPv4PodCIDRList:
+            - "{{ cilium_pod_cidr }}"
+      operator:
+        replicas: 1
+        resources:
+          requests:
+            cpu: 25m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 192Mi
+      gatewayAPI:
+        enabled: true
+      envoy:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 300m
+            memory: 256Mi
+      hubble:
+        enabled: true
+        relay:
+          enabled: true
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+        ui:
+          enabled: true
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 384Mi
+  environment: "{{ cilium_proxy_env }}"

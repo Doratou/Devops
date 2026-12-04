@@ -1,0 +1,21 @@
+{{- if and .Values.gateway.enabled .Values.docs.enabled }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Release.Name }}-docs-route
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}-docs-route
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  parentRefs:
+    - name: {{ .Release.Name }}-docs-gateway
+      sectionName: docs-http
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: {{ .Release.Name }}-api-docs
+          port: {{ .Values.docs.service.port }}
+{{- end }}
