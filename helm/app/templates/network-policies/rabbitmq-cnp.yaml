@@ -1,0 +1,34 @@
+{{- if and .Values.networkPolicies.enabled .Values.rabbitmq.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-rabbitmq-ingress
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/component: rabbitmq
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: {{ .Release.Name }}-backend
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- if .Values.workers.enabled }}
+        - matchLabels:
+            app.kubernetes.io/component: worker
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- end }}
+      toPorts:
+        - ports:
+            - port: {{ .Values.rabbitmq.service.amqpPort | quote }}
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+      toPorts:
+        - ports:
+            - port: "15692"
+              protocol: TCP
+{{- end }}

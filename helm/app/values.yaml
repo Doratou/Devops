@@ -434,3 +434,6 @@ gateway:
   className: cilium
   exposeDbUi: true
   backendRequestTimeout: "300s"
+
+networkPolicies:
+  enabled: false

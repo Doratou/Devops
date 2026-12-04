@@ -8,3 +8,6 @@ hasIngress: false
 
 gateway:
   enabled: true
+
+networkPolicies:
+  enabled: true
