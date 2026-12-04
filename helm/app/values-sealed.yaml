@@ -4,4 +4,7 @@ sealedSecrets:
   backend:
     enabled: true
 
-hasIngress: true
+hasIngress: false
+
+gateway:
+  enabled: true

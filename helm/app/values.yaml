@@ -34,7 +34,7 @@ backend:
     tag: 7bed5da18c12e71085e2be327007a6ecfe5a88cf
     pullPolicy: Always
   service:
-    type: LoadBalancer
+    type: ClusterIP
     port: 3000
   # Supply this Secret outside the chart; never put credentials in values files.
   existingSecret: doratou-secrets
@@ -187,7 +187,7 @@ docs:
     tag: 7bed5da18c12e71085e2be327007a6ecfe5a88cf
     pullPolicy: Always
   service:
-    type: LoadBalancer
+    type: ClusterIP
     port: 8080
   podSecurityContext:
     runAsNonRoot: true
@@ -301,7 +301,7 @@ dbUi:
     tag: "6.3.1"
     pullPolicy: IfNotPresent
   service:
-    type: LoadBalancer
+    type: ClusterIP
     port: 4000
   resources:
     requests:
@@ -428,3 +428,9 @@ workers:
     #     limits:
     #       cpu: 250m
     #       memory: 256Mi
+
+gateway:
+  enabled: false
+  className: cilium
+  exposeDbUi: true
+  backendRequestTimeout: "300s"
