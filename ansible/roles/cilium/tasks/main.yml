@@ -51,6 +51,11 @@
     timeout: "{{ cilium_install_timeout }}"
     kubeconfig: "{{ cilium_kubeconfig }}"
     values:
+      encryption:
+        enabled: true
+        type: wireguard
+        nodeEncryption: true
+
       k8sServiceHost: "{{ cilium_k8s_service_host }}"
       k8sServicePort: "{{ cilium_k8s_service_port }}"
       kubeProxyReplacement: true
