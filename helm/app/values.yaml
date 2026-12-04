@@ -222,6 +222,8 @@ postgresql:
       adminPasswordKey: postgres-password
       userPasswordKey: postgresql-password
   primary:
+    networkPolicy:
+      enabled: false
     persistence:
       enabled: true
       size: 5Gi
@@ -240,6 +242,8 @@ redis:
     repository: bitnami/redis
     tag: latest
   architecture: standalone
+  networkPolicy:
+    enabled: false
   auth:
     enabled: true
     existingSecret: app-db-credentials

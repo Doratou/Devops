@@ -51,6 +51,7 @@
     timeout: "{{ cilium_install_timeout }}"
     kubeconfig: "{{ cilium_kubeconfig }}"
     values:
+      rollOutCiliumPods: true
       encryption:
         enabled: true
         type: wireguard
