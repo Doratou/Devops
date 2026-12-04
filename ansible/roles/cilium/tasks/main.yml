@@ -28,10 +28,10 @@
     cmd: >-
       kubectl --kubeconfig {{ cilium_kubeconfig }} apply --server-side
       -f /tmp/gateway-api-experimental.yaml
-  register: gateway_api_crds
+  register: cilium_gateway_api_crds
   changed_when: >-
-    'created' in gateway_api_crds.stdout
-    or 'configured' in gateway_api_crds.stdout
+    'created' in cilium_gateway_api_crds.stdout
+    or 'configured' in cilium_gateway_api_crds.stdout
 
 - name: Add Cilium Helm repository
   kubernetes.core.helm_repository:
