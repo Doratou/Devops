@@ -5,14 +5,14 @@
     state: directory
     owner: root
     group: root
-    mode: "0755"
+    mode: "0700"
 
 - name: Configure K3s server config file
   ansible.builtin.copy:
     dest: /etc/rancher/k3s/config.yaml
     owner: root
     group: root
-    mode: "0644"
+    mode: "0600"
     content: |
       write-kubeconfig-mode: "0644"
       tls-san:

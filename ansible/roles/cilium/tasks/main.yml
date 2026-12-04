@@ -20,7 +20,7 @@
     url: >-
       https://github.com/kubernetes-sigs/gateway-api/releases/download/{{ cilium_gateway_api_version }}/experimental-install.yaml
     dest: /tmp/gateway-api-experimental.yaml
-    mode: "0644"
+    mode: "0600"
   environment: "{{ cilium_proxy_env }}"
 
 - name: Apply Kubernetes Gateway API CRDs
