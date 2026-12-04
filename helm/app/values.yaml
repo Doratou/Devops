@@ -2,7 +2,7 @@ web:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/frontend
-    tag: 2afcdf2cb685ff1c8f91d4733c8762622bf5e4f1
+    tag: 1859c6b43acd04ff24bd9cab75e21f5aeab70e15
     pullPolicy: Always
   podSecurityContext:
     runAsNonRoot: true
@@ -432,12 +432,10 @@ workers:
     #     limits:
     #       cpu: 250m
     #       memory: 256Mi
-
 gateway:
   enabled: false
   className: cilium
   exposeDbUi: true
   backendRequestTimeout: "300s"
-
 networkPolicies:
   enabled: false
