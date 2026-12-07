@@ -1,0 +1,19 @@
+{{- $grafana := index .Values "kube-prometheus-stack" "grafana" -}}
+{{- if and .Values.gateway.enabled $grafana.enabled }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ .Release.Name }}-grafana-gateway
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}-grafana-gateway
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  gatewayClassName: {{ .Values.gateway.className | default "cilium" }}
+  listeners:
+    - name: grafana-http
+      protocol: HTTP
+      port: {{ $grafana.service.port | default 3002 }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+{{- end }}

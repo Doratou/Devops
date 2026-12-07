@@ -3,3 +3,6 @@ sealedSecrets:
     enabled: true
   loki:
     enabled: true
+
+gateway:
+  enabled: true
