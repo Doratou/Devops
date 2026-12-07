@@ -278,7 +278,7 @@ alloy:
         }
 
 rustfsBucketInit:
-  enabled: true
+  enabled: false
   image: public.ecr.aws/aws-cli/aws-cli:latest
   endpoint: http://doratou-rustfs.doratou.svc.cluster.local:9000
   region: us-east-1
