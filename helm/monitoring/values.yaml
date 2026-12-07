@@ -15,7 +15,7 @@ kube-prometheus-stack:
       userKey: admin-user
       passwordKey: admin-password
     service:
-      type: LoadBalancer
+      type: ClusterIP
       port: 3002
     additionalDataSources:
       - name: Loki
@@ -293,3 +293,8 @@ sealedSecrets:
     enabled: false
   loki:
     enabled: false
+
+gateway:
+  enabled: false
+  className: cilium
+  grafanaRequestTimeout: "120s"
