@@ -2,7 +2,7 @@ web:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/frontend
-    tag: 6b94b9eb977ec1a76563ae74de66958e6e7929a9
+    tag: f857ca4ee41dfcf8f61586d928c259addd2d7803
     pullPolicy: Always
   podSecurityContext:
     runAsNonRoot: true
