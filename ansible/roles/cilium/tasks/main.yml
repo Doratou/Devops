@@ -85,8 +85,12 @@
             memory: 256Mi
       hubble:
         enabled: true
+        listenAddress: ":4244"
+        tls:
+          enabled: false
         relay:
           enabled: true
+          rollOutPods: true
           resources:
             requests:
               cpu: 25m
@@ -96,6 +100,7 @@
               memory: 128Mi
         ui:
           enabled: true
+          rollOutPods: true
           resources:
             requests:
               cpu: 25m
