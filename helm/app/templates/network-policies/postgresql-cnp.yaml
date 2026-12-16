@@ -24,6 +24,9 @@ spec:
             app.kubernetes.io/name: {{ .Release.Name }}-db-ui
             app.kubernetes.io/instance: {{ .Release.Name }}
         {{- end }}
+        - matchLabels:
+            app.kubernetes.io/name: doratou-worker-hamyar
+            app.kubernetes.io/instance: {{ .Release.Name }}
       toPorts:
         - ports:
             - port: "5432"
