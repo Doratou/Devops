@@ -157,10 +157,17 @@ backend:
     WS_MAX_CONNS_PER_USER: "0"
     WS_SLOW_CONSUMER_POLICY: "disconnect"
     WS_PUBSUB_CHANNEL: "doratou:ws:events"
-    AI_PROVIDER: "tokenrouter"
+    AI_PROVIDER: "avalai"
     AI_REQUEST_TIMEOUT: "4m"
     TOKENROUTER_BASE_URL: "https://api.tokenrouter.com/v1"
     TOKENROUTER_MODEL: "deepseek/deepseek-v4.1-flash-1017-free"
+
+    EVENT_BUS_MODE: "sync"
+    EVENT_BUS_WORKER_COUNT: 4
+    EVENT_BUS_QUEUE_SIZE: 256
+    EVENT_BUS_HANDLER_TIMEOUT: "5s"
+    EVENT_BUS_SHUTDOWN_TIMEOUT: "5s"
+
   resources:
     requests:
       cpu: 100m
@@ -379,6 +386,31 @@ workers:
       enabled: true
       replicaCount: 1
       repository: ghcr.io/doratou/worker-sms
+      service:
+        enabled: false
+      probes:
+        enabled: false
+        path: /health
+        port: 9090
+      metrics:
+        enabled: false
+        path: /metrics
+        port: 9090
+        interval: 30s
+      extraEnv: []
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+          ephemeral-storage: 64Mi
+        limits:
+          cpu: 200m
+          memory: 192Mi
+          ephemeral-storage: 256Mi
+    hamyar:
+      enabled: true
+      replicaCount: 1
+      repository: ghcr.io/doratou/worker-hamyar
       service:
         enabled: false
       probes:
