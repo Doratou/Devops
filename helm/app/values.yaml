@@ -463,6 +463,13 @@ workers:
         port: 8090
         interval: 30s
       extraEnv: []
+      volumeMounts:
+        - name: logs
+          mountPath: /app/logs
+      volumes:
+        - name: logs
+          emptyDir:
+            sizeLimit: 512Mi
       resources:
         requests:
           cpu: 50m
