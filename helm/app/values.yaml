@@ -31,7 +31,7 @@ backend:
   replicaCount: 2
   image:
     repository: ghcr.io/doratou/backend
-    tag: d8ed1326dbb65a338e682088a21614695951a44c
+    tag: cada550795cc68d65db798ad8b6262ed0f567779
     pullPolicy: Always
   service:
     type: ClusterIP
@@ -166,7 +166,6 @@ backend:
     EVENT_BUS_QUEUE_SIZE: 256
     EVENT_BUS_HANDLER_TIMEOUT: "5s"
     EVENT_BUS_SHUTDOWN_TIMEOUT: "5s"
-
     TELEGRAM_QUEUE_TTL: "24h"
     TELEGRAM_ENABLED: true
     TELEGRAM_UPDATE_MODE: "polling"
@@ -181,7 +180,6 @@ backend:
     TELEGRAM_WORKER_PREFETCH: 10
     TELEGRAM_WORKER_MAX_RETRIES: 3
     TELEGRAM_WORKER_RETRY_DELAY: "10s"
-
   resources:
     requests:
       cpu: 100m
@@ -195,7 +193,7 @@ migration:
   enabled: true
   image:
     repository: ghcr.io/doratou/migration
-    tag: d8ed1326dbb65a338e682088a21614695951a44c
+    tag: cada550795cc68d65db798ad8b6262ed0f567779
     pullPolicy: Always
   waitForPostgresqlImage: postgres:15-alpine
   backoffLimit: 3
@@ -205,7 +203,7 @@ docs:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/api-docs
-    tag: d8ed1326dbb65a338e682088a21614695951a44c
+    tag: cada550795cc68d65db798ad8b6262ed0f567779
     pullPolicy: Always
   service:
     type: ClusterIP
@@ -446,7 +444,6 @@ workers:
           cpu: 200m
           memory: 192Mi
           ephemeral-storage: 256Mi
-
     telegram:
       enabled: true
       replicaCount: 1
