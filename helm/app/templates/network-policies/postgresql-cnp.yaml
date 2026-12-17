@@ -27,6 +27,9 @@ spec:
         - matchLabels:
             app.kubernetes.io/name: doratou-worker-hamyar
             app.kubernetes.io/instance: {{ .Release.Name }}
+        - matchLabels:
+            app.kubernetes.io/name: doratou-worker-telegram
+            app.kubernetes.io/instance: {{ .Release.Name }}
       toPorts:
         - ports:
             - port: "5432"
