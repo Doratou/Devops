@@ -166,11 +166,14 @@ backend:
     EVENT_BUS_QUEUE_SIZE: 256
     EVENT_BUS_HANDLER_TIMEOUT: "5s"
     EVENT_BUS_SHUTDOWN_TIMEOUT: "5s"
+
     TELEGRAM_QUEUE_TTL: "24h"
     TELEGRAM_ENABLED: true
     TELEGRAM_UPDATE_MODE: "polling"
     TELEGRAM_POLL_TIMEOUT: "30s"
     TELEGRAM_BOT_WORKERS: 4
+    TELEGRAM_BOT_USERNAME: "dorato_app_bot"
+    TELEGRAM_LINK_CODE_TTL: "5m"
     TELEGRAM_WEBHOOK_URL: ""
     TELEGRAM_WEBHOOK_LISTEN_ADDR: "0.0.0.0:8090"
     TELEGRAM_WEBHOOK_PATH: "/telegram/webhook"
@@ -180,6 +183,13 @@ backend:
     TELEGRAM_WORKER_PREFETCH: 10
     TELEGRAM_WORKER_MAX_RETRIES: 3
     TELEGRAM_WORKER_RETRY_DELAY: "10s"
+    TELEGRAM_SUPPORT_USERNAME: "@dorato_app"
+    TELEGRAM_SUPPORT_EMAIL: "mhabmshcinematicket@gmail.com"
+    TELEGRAM_MARAM_URL: "https://www.coffeebede.com/dorato"
+    TELEGRAM_WEB_BASE_URL: "https://dorato.fpna.ir/"
+
+    FERZZ_REQUEST_TIMEOUT: "30s"
+
   resources:
     requests:
       cpu: 100m
