@@ -188,6 +188,9 @@ backend:
     TELEGRAM_MARAM_URL: "https://www.coffeebede.com/dorato"
     TELEGRAM_WEB_BASE_URL: "https://dorato.fpna.ir/"
 
+    SEED_MATIN_ADMIN_TELEGRAM_USER_ID: "5591589863"
+    SEED_MATIN_ADMIN_TELEGRAM_CHAT_ID: "5591589863"
+
     FERZZ_REQUEST_TIMEOUT: "30s"
 
   resources:
