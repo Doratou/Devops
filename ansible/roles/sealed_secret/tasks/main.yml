@@ -15,7 +15,7 @@
     update_repo_cache: true
     kubeconfig: "{{ sealed_secret_kubeconfig }}"
     wait: true
-    wait_timeout: 300s
+    timeout: 300s
     values:
       fullnameOverride: "{{ sealed_secret_controller_name }}"
       namespace: "{{ sealed_secret_namespace }}"
