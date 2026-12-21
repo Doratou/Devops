@@ -2,7 +2,7 @@ web:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/frontend
-    tag: 8209dad6862c9ea367c22c377863e70447ffdeff
+    tag: 5ba5e7265477e0014995ea3182ff6683e03be413
     pullPolicy: Always
   podSecurityContext:
     runAsNonRoot: true
@@ -166,7 +166,6 @@ backend:
     EVENT_BUS_QUEUE_SIZE: 256
     EVENT_BUS_HANDLER_TIMEOUT: "5s"
     EVENT_BUS_SHUTDOWN_TIMEOUT: "5s"
-
     TELEGRAM_QUEUE_TTL: "24h"
     TELEGRAM_ENABLED: true
     TELEGRAM_UPDATE_MODE: "polling"
@@ -187,12 +186,9 @@ backend:
     TELEGRAM_SUPPORT_EMAIL: "mhabmshcinematicket@gmail.com"
     TELEGRAM_MARAM_URL: "https://www.coffeebede.com/dorato"
     TELEGRAM_WEB_BASE_URL: "https://dorato.fpna.ir/"
-
     SEED_MATIN_ADMIN_TELEGRAM_USER_ID: "5591589863"
     SEED_MATIN_ADMIN_TELEGRAM_CHAT_ID: "5591589863"
-
     FERZZ_REQUEST_TIMEOUT: "30s"
-
   resources:
     requests:
       cpu: 100m
