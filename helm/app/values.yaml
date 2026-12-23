@@ -31,7 +31,7 @@ backend:
   replicaCount: 2
   image:
     repository: ghcr.io/doratou/backend
-    tag: 20d460c13d722aa8cac4e9e119b9742b1a235cc3
+    tag: 8857b25fbd3e903838302893dd3684f6e7319893
     pullPolicy: Always
   service:
     type: ClusterIP
@@ -189,7 +189,6 @@ backend:
     SEED_MATIN_ADMIN_TELEGRAM_USER_ID: "5591589863"
     SEED_MATIN_ADMIN_TELEGRAM_CHAT_ID: "5591589863"
     FERZZ_REQUEST_TIMEOUT: "30s"
-
     CRON_PREMIUM_EXPIRING_INTERVAL: "15m"
     CRON_PREMIUM_EXPIRING_RATIO_PERCENT: 20
     CRON_APP_REVIEW_INTERVAL: "1h"
@@ -219,7 +218,6 @@ backend:
     RL_ADMIN_PER_MINUTE: 180
     # true
     POW_ENABLED: false
-
   resources:
     requests:
       cpu: 100m
@@ -233,7 +231,7 @@ migration:
   enabled: true
   image:
     repository: ghcr.io/doratou/migration
-    tag: 20d460c13d722aa8cac4e9e119b9742b1a235cc3
+    tag: 8857b25fbd3e903838302893dd3684f6e7319893
     pullPolicy: Always
   waitForPostgresqlImage: postgres:15-alpine
   backoffLimit: 3
@@ -243,7 +241,7 @@ docs:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/api-docs
-    tag: 20d460c13d722aa8cac4e9e119b9742b1a235cc3
+    tag: 8857b25fbd3e903838302893dd3684f6e7319893
     pullPolicy: Always
   service:
     type: ClusterIP
