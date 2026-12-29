@@ -31,7 +31,7 @@ backend:
   replicaCount: 2
   image:
     repository: ghcr.io/doratou/backend
-    tag: 5caf8f096cc77f716dfb8be5db7f6345b7b08816
+    tag: 854d436d805c2c9f97273d442592abeb5f34728f
     pullPolicy: Always
   service:
     type: ClusterIP
@@ -231,7 +231,7 @@ migration:
   enabled: true
   image:
     repository: ghcr.io/doratou/migration
-    tag: 5caf8f096cc77f716dfb8be5db7f6345b7b08816
+    tag: 854d436d805c2c9f97273d442592abeb5f34728f
     pullPolicy: Always
   waitForPostgresqlImage: postgres:15-alpine
   backoffLimit: 3
@@ -241,7 +241,7 @@ docs:
   replicaCount: 1
   image:
     repository: ghcr.io/doratou/api-docs
-    tag: 5caf8f096cc77f716dfb8be5db7f6345b7b08816
+    tag: 854d436d805c2c9f97273d442592abeb5f34728f
     pullPolicy: Always
   service:
     type: ClusterIP
